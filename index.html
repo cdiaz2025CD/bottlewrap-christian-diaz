@@ -65,12 +65,28 @@
         <small id="height-help">
           Measure vertically between the top and bottom edges.
         </small>
-        <p id="height-error" class="error"></p>
-      </form>
+       <p id="height-error" class="error"></p>
+
+<label for="seam">Seam overlap</label>
+<input
+  id="seam"
+  name="seam"
+  type="number"
+  min="0"
+  step="any"
+  value="0"
+  aria-describedby="seam-help seam-error"
+>
+<small id="seam-help">
+  Extra material along one joining edge, measured in inches.
+</small>
+<p id="seam-error" class="error"></p>
+</form>
 
       <p>
-        This version creates a trim outline. Bleed and seam overlap
-        will be added later.
+        <p> This version includes seam overlap along one joining edge.
+            Bleed will be added later.
+</p>
       </p>
     </section>
 

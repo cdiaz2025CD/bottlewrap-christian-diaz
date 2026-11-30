@@ -21,6 +21,16 @@ export function validateMeasurements(raw) {
     }
   }
 
+  // Older callers that omit seam overlap use zero.
+  const seamText = String(raw.seam ?? "0").trim();
+  const seam = Number(seamText);
+
+  if (seamText === "" || !Number.isFinite(seam) || seam < 0) {
+    errors.seam = "Seam overlap must be zero or greater.";
+  } else {
+    values.seam = seam;
+  }
+
   return { values, errors };
 }
 
@@ -31,18 +41,25 @@ export function calculateTemplate(measurements) {
     throw new Error(Object.values(errors).join(" "));
   }
 
-  const { top, bottom, height } = values;
+  const { top, bottom, height, seam } = values;
 
-  // A straight section unfolds into a rectangle.
-  if (top === bottom) {
-    return {
-      kind: "cylinder",
-      width: top,
-      height,
-      path: `M 0 0 H ${top} V ${height} H 0 Z`,
-      measurements: values,
-    };
+ // A straight section unfolds into a rectangle.
+// Seam overlap extends its right joining edge.
+if (top === bottom) {
+  const width = top + seam;
+
+  if (!Number.isFinite(width)) {
+    throw new Error("The template width exceeds the supported range.");
   }
+
+  return {
+    kind: "cylinder",
+    width,
+    height,
+    path: `M 0 0 H ${width} V ${height} H 0 Z`,
+    measurements: values,
+  };
+}
 
   // A tapered section unfolds into a curved band.
   const difference = Math.abs(top - bottom);
@@ -75,8 +92,37 @@ export function calculateTemplate(measurements) {
   const horizontalExtent =
     halfAngle >= Math.PI / 2 ? outerRadius : outerX;
 
-  const width = 2 * horizontalExtent;
-  const templateHeight = Math.max(outerY, innerY);
+   // Extend the right joining edge perpendicular to that edge.
+  const seamOffsetX = seam * Math.cos(halfAngle);
+  const seamOffsetY = seam * Math.sin(halfAngle);
+
+  const outerTabX =
+    horizontalExtent + outerX + seamOffsetX;
+
+  const outerTabY = outerY + seamOffsetY;
+
+  const innerTabX =
+    horizontalExtent + innerX + seamOffsetX;
+
+  const innerTabY = innerY + seamOffsetY;
+
+  // Include the tab when calculating the preview and export bounds.
+  const minX = Math.min(0, outerTabX, innerTabX);
+
+  const maxX = Math.max(
+    2 * horizontalExtent,
+    outerTabX,
+    innerTabX
+  );
+
+  const width = maxX - minX;
+
+  const templateHeight = Math.max(
+    outerY,
+    innerY,
+    outerTabY,
+    innerTabY
+  );
 
   const calculatedValues = [
     slant,
@@ -97,17 +143,27 @@ export function calculateTemplate(measurements) {
     );
   }
 
+  // Move the complete shape into positive horizontal coordinates.
+  const centerX = horizontalExtent - minX;
   const largeArc = angle > Math.PI ? 1 : 0;
 
   const path = [
-    `M ${horizontalExtent - outerX} ${outerY}`,
+    `M ${centerX - outerX} ${outerY}`,
+
     `A ${outerRadius} ${outerRadius} 0 ${largeArc} 1 ${
-      horizontalExtent + outerX
+      centerX + outerX
     } ${outerY}`,
-    `L ${horizontalExtent + innerX} ${innerY}`,
+
+    `L ${outerTabX - minX} ${outerTabY}`,
+
+    `L ${innerTabX - minX} ${innerTabY}`,
+
+    `L ${centerX + innerX} ${innerY}`,
+
     `A ${innerRadius} ${innerRadius} 0 ${largeArc} 0 ${
-      horizontalExtent - innerX
+      centerX - innerX
     } ${innerY}`,
+
     "Z",
   ].join(" ");
 
@@ -165,7 +221,7 @@ export function createSummary(template, review) {
       height: template.height,
     },
     aiUsed: false,
-    allowances: "Trim outline only. Bleed and seam overlap are pending.",
+    allowances: "Seam overlap is included along one joining edge. Bleed is pending.",
     notice: "Print at 100 percent scale and check fit with a paper proof.",
   };
 }

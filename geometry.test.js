@@ -71,3 +71,62 @@ test("SVG export includes physical dimensions in inches", () => {
   assert.ok(svg.includes('width="8.04in"'));
   assert.ok(svg.includes('height="4.04in"'));
 });
+
+test("seam overlap extends a cylinder's width", () => {
+  const result = calculateTemplate({
+    top: 8,
+    bottom: 8,
+    height: 4,
+    seam: 0.25,
+  });
+
+  assert.equal(result.width, 8.25);
+  assert.equal(result.height, 4);
+  assert.equal(result.measurements.seam, 0.25);
+});
+
+test("negative seam overlap produces a field error", () => {
+  const result = validateMeasurements({
+    top: "8",
+    bottom: "10",
+    height: "4",
+    seam: "-1",
+  });
+
+  assert.ok(result.errors.seam);
+});
+
+test("tapered seam tab expands the template bounds correctly", () => {
+  // These measurements create a 90-degree sector.
+  // Its right joining edge is at 45 degrees.
+  const measurements = {
+    top: 2 * Math.PI,
+    bottom: 4 * Math.PI,
+    height: Math.sqrt(15),
+  };
+
+  const original = calculateTemplate({
+    ...measurements,
+    seam: 0,
+  });
+
+  const extended = calculateTemplate({
+    ...measurements,
+    seam: 0.5,
+  });
+
+  const expectedIncrease = 0.5 / Math.sqrt(2);
+  const tolerance = 0.000001;
+
+  assert.ok(
+    Math.abs(
+      extended.width - original.width - expectedIncrease
+    ) < tolerance
+  );
+
+  assert.ok(
+    Math.abs(
+      extended.height - original.height - expectedIncrease
+    ) < tolerance
+  );
+});

@@ -91,7 +91,7 @@ function updateCandidate() {
   const raw = Object.fromEntries(new FormData(form));
   const { values, errors } = validateMeasurements(raw);
 
-  for (const name of ["top", "bottom", "height"]) {
+  for (const name of ["top", "bottom", "height", "seam"]) {
     const input = form.elements.namedItem(name);
     const errorElement = document.querySelector(`#${name}-error`);
 
