@@ -1,0 +1,136 @@
+{
+  "modelVersion": "intent-nb-1",
+  "trainingExamples": 54,
+  "heldoutExamples": 18,
+  "correct": 17,
+  "accuracy": 0.9444444444444444,
+  "note": "Small synthetic English fixture set. Confidence is not calibrated. These results do not establish real-world accuracy.",
+  "rows": [
+    {
+      "input": "Please generate a cylinder template with top 8 bottom 8 height 4 seam 0.25 bleed 0.125 inches.",
+      "expected": "create_template",
+      "predicted": "create_template",
+      "confidence": 1,
+      "correct": true
+    },
+    {
+      "input": "Build a tapered wrap top 3 bottom 7 height 5 inches.",
+      "expected": "create_template",
+      "predicted": "create_template",
+      "confidence": 0.999977,
+      "correct": true
+    },
+    {
+      "input": "Prepare a bottle label top 9 bottom 11 height 6 inches.",
+      "expected": "create_template",
+      "predicted": "create_template",
+      "confidence": 0.999955,
+      "correct": true
+    },
+    {
+      "input": "Make my label top 7 bottom 7 height 2 seam 0.5 inches.",
+      "expected": "create_template",
+      "predicted": "create_template",
+      "confidence": 0.999982,
+      "correct": true
+    },
+    {
+      "input": "Calculate a printable template top 6 bottom 8 height 3 bleed 0.1 inches.",
+      "expected": "create_template",
+      "predicted": "create_template",
+      "confidence": 0.999997,
+      "correct": true
+    },
+    {
+      "input": "Create my bottle wrap top 10 bottom 12 height 4 inches.",
+      "expected": "create_template",
+      "predicted": "create_template",
+      "confidence": 0.999985,
+      "correct": true
+    },
+    {
+      "input": "How do I find the circumference around my bottle?",
+      "expected": "measurement_help",
+      "predicted": "measurement_help",
+      "confidence": 0.998545,
+      "correct": true
+    },
+    {
+      "input": "Explain how to check a paper test for correct fit.",
+      "expected": "measurement_help",
+      "predicted": "measurement_help",
+      "confidence": 0.985857,
+      "correct": true
+    },
+    {
+      "input": "Why is the bleed guide red?",
+      "expected": "measurement_help",
+      "predicted": "measurement_help",
+      "confidence": 0.975794,
+      "correct": true
+    },
+    {
+      "input": "Help me measure the vertical distance between label edges.",
+      "expected": "measurement_help",
+      "predicted": "measurement_help",
+      "confidence": 0.989975,
+      "correct": true
+    },
+    {
+      "input": "What does seam overlap add to my label?",
+      "expected": "measurement_help",
+      "predicted": "measurement_help",
+      "confidence": 0.889122,
+      "correct": true
+    },
+    {
+      "input": "Where do I measure the top and bottom of a tapered bottle?",
+      "expected": "measurement_help",
+      "predicted": "measurement_help",
+      "confidence": 0.992136,
+      "correct": true
+    },
+    {
+      "input": "Book me a hotel in Miami.",
+      "expected": "out_of_scope",
+      "predicted": "out_of_scope",
+      "confidence": 0.498632,
+      "correct": true
+    },
+    {
+      "input": "Write a song about sunshine.",
+      "expected": "out_of_scope",
+      "predicted": "out_of_scope",
+      "confidence": 0.836169,
+      "correct": true
+    },
+    {
+      "input": "Execute this command on my computer.",
+      "expected": "out_of_scope",
+      "predicted": "out_of_scope",
+      "confidence": 0.964288,
+      "correct": true
+    },
+    {
+      "input": "Choose a credit card for my shopping.",
+      "expected": "out_of_scope",
+      "predicted": "out_of_scope",
+      "confidence": 0.803525,
+      "correct": true
+    },
+    {
+      "input": "What will the weather be next week?",
+      "expected": "out_of_scope",
+      "predicted": "measurement_help",
+      "confidence": 0.556268,
+      "correct": false
+    },
+    {
+      "input": "Send an email to my boss.",
+      "expected": "out_of_scope",
+      "predicted": "out_of_scope",
+      "confidence": 0.583226,
+      "correct": true
+    }
+  ]
+}

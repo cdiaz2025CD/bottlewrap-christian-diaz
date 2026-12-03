@@ -1,0 +1,74 @@
+[
+  {
+    "text": "Please generate a cylinder template with top 8 bottom 8 height 4 seam 0.25 bleed 0.125 inches.",
+    "intent": "create_template"
+  },
+  {
+    "text": "Build a tapered wrap top 3 bottom 7 height 5 inches.",
+    "intent": "create_template"
+  },
+  {
+    "text": "Prepare a bottle label top 9 bottom 11 height 6 inches.",
+    "intent": "create_template"
+  },
+  {
+    "text": "Make my label top 7 bottom 7 height 2 seam 0.5 inches.",
+    "intent": "create_template"
+  },
+  {
+    "text": "Calculate a printable template top 6 bottom 8 height 3 bleed 0.1 inches.",
+    "intent": "create_template"
+  },
+  {
+    "text": "Create my bottle wrap top 10 bottom 12 height 4 inches.",
+    "intent": "create_template"
+  },
+  {
+    "text": "How do I find the circumference around my bottle?",
+    "intent": "measurement_help"
+  },
+  {
+    "text": "Explain how to check a paper test for correct fit.",
+    "intent": "measurement_help"
+  },
+  {
+    "text": "Why is the bleed guide red?",
+    "intent": "measurement_help"
+  },
+  {
+    "text": "Help me measure the vertical distance between label edges.",
+    "intent": "measurement_help"
+  },
+  {
+    "text": "What does seam overlap add to my label?",
+    "intent": "measurement_help"
+  },
+  {
+    "text": "Where do I measure the top and bottom of a tapered bottle?",
+    "intent": "measurement_help"
+  },
+  {
+    "text": "Book me a hotel in Miami.",
+    "intent": "out_of_scope"
+  },
+  {
+    "text": "Write a song about sunshine.",
+    "intent": "out_of_scope"
+  },
+  {
+    "text": "Execute this command on my computer.",
+    "intent": "out_of_scope"
+  },
+  {
+    "text": "Choose a credit card for my shopping.",
+    "intent": "out_of_scope"
+  },
+  {
+    "text": "What will the weather be next week?",
+    "intent": "out_of_scope"
+  },
+  {
+    "text": "Send an email to my boss.",
+    "intent": "out_of_scope"
+  }
+]

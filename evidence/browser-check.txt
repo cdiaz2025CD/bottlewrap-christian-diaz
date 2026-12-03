@@ -1,0 +1,7 @@
+PASS: model proposal -> human apply -> review -> AI-tagged record download
+PASS: manual edits invalidate review and clear current AI provenance
+PASS: negative AI measurement blocked with no silent form change
+PASS: bleed validation and cut/bleed preview groups remain functional
+PASS: missing model leaves manual calculator and review/export usable
+PASS: mobile viewport has no horizontal overflow
+Browser JavaScript errors: 0

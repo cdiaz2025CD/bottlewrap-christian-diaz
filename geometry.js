@@ -232,7 +232,7 @@ export function generateSvg(template) {
   </svg>`;
 }
 
-export function createSummary(template, review) {
+export function createSummary(template, review, aiEvidence = null) {
   return {
     project: "BottleWrap Label Planning Assistant",
     modelVersion: MODEL_VERSION,
@@ -244,7 +244,12 @@ export function createSummary(template, review) {
       width: template.width,
       height: template.height,
     },
-    aiUsed: false,
+    aiUsed: aiEvidence !== null,
+    aiAssistance: aiEvidence === null ? null : {
+      workflowVersion: aiEvidence.workflowVersion,
+      classification: aiEvidence.classification,
+      checks: aiEvidence.checks,
+    },
     allowances: {
       seam: template.measurements.seam,
       bleed: template.measurements.bleed,

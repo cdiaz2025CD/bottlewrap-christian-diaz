@@ -151,3 +151,39 @@ button:disabled {
     grid-template-columns: 1fr;
   }
 }
+
+.assistant {
+  max-width: 1052px;
+  margin: 0 auto 24px;
+}
+
+.assistant label {
+  display: block;
+  font-weight: bold;
+}
+
+.assistant textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border: 1px solid #98aa9d;
+  border-radius: 6px;
+  font: inherit;
+  resize: vertical;
+}
+
+.assistant pre {
+  overflow: auto;
+  max-height: 340px;
+  padding: 12px;
+  background: #f0f4ee;
+  font-size: 12px;
+}
+
+.assistant summary {
+  cursor: pointer;
+}
+
+@media (max-width: 1100px) {
+  .assistant { margin-left: 24px; margin-right: 24px; }
+}

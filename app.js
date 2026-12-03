@@ -1,3 +1,4 @@
+import { initializeAssistant } from "./ai-ui.js";
 import {
   validateMeasurements,
   calculateTemplate,
@@ -18,6 +19,7 @@ const feedback = document.querySelector("#feedback");
 let candidate = null;
 let version = 0;
 let review = null;
+let aiEvidence = null;
 
 function updateButtons() {
   const canDownload =
@@ -64,6 +66,7 @@ function updateCandidate() {
   version += 1;
   candidate = null;
   review = null;
+  aiEvidence = null;
 
   reviewInput.checked = false;
   preview.replaceChildren();
@@ -124,7 +127,7 @@ function download(kind) {
       filename = "bottlewrap-template.svg";
       contentType = "image/svg+xml";
     } else {
-      const summary = createSummary(candidate, review);
+      const summary = createSummary(candidate, review, aiEvidence);
 
       content = JSON.stringify(summary, null, 2);
       filename = "bottlewrap-record.json";
@@ -185,3 +188,12 @@ summaryButton.addEventListener("click", () => {
 });
 
 updateCandidate();
+
+
+initializeAssistant(form, (measurements, trace) => {
+  for (const [name, value] of Object.entries(measurements)) {
+    form.elements.namedItem(name).value = String(value);
+  }
+  updateCandidate();
+  aiEvidence = trace;
+});

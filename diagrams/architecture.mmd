@@ -1,0 +1,26 @@
+flowchart TD
+    D["Labeled training examples"] --> T["Train naive Bayes model"]
+    T --> M["Committed model parameters"]
+    U["Written label request"] --> C["Intent classifier"]
+    M --> C
+    C --> G{"Confidence and task allowed?"}
+    G -->|No| Q["Clarify or decline"]
+    G -->|Measurement help| H["Approved measurement guide"]
+    G -->|Create template| P["Parse labeled inch values"]
+    P --> V{"Measurements valid?"}
+    V -->|No| Q
+    V -->|Yes| A["Calculate geometry and SVG"]
+    A --> K{"Finite bounds, arcs and safe SVG?"}
+    K -->|No| Q
+    K -->|Yes| R["Proposal and workflow trace"]
+    R --> Y["Human applies values"]
+    F["Manual measurement form"] --> V
+    Y --> B["Preview and versioned review"]
+    A --> B
+    B --> E{"Current candidate reviewed?"}
+    E -->|Yes| O["SVG and JSON download"]
+    E -->|No| B
+    I["Edit measurements"] --> B
+    X["Unit tests and held-out evaluation"] -.-> C
+    X -.-> A
+    Z["Browser guardrail checks"] -.-> B

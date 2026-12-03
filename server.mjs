@@ -7,6 +7,10 @@ const routes = {
   "/styles.css": ["styles.css", "text/css"],
   "/app.js": ["app.js", "text/javascript"],
   "/geometry.js": ["geometry.js", "text/javascript"],
+  "/ai-ui.js": ["ai-ui.js", "text/javascript"],
+  "/ai-workflow.js": ["ai-workflow.js", "text/javascript"],
+  "/intent-model.js": ["intent-model.js", "text/javascript"],
+  "/models/intent-model.json": ["models/intent-model.json", "application/json"],
 };
 
 const port = 5173;

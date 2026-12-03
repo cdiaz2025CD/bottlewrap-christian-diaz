@@ -16,6 +16,18 @@
     <p>Label Planning Assistant by Christian Diaz</p>
   </header>
 
+  <section class="assistant" aria-labelledby="assistant-title">
+    <h2 id="assistant-title">Describe your label</h2>
+    <p>A trained intent model prepares a checked proposal from explicitly labeled measurements.</p>
+    <label for="ai-request">Label request or measurement question</label>
+    <textarea id="ai-request" rows="3" maxlength="500" aria-describedby="ai-help">Create a cylinder template top 8 bottom 8 height 4 seam 0.25 bleed 0.125 inches.</textarea>
+    <small id="ai-help">Use top, bottom, height, optional seam and bleed, and the word inches. You can also ask how to measure the bottle.</small>
+    <button id="ai-prepare" type="button">Prepare with AI</button>
+    <button id="ai-apply" type="button" disabled>Use proposed measurements</button>
+    <p id="ai-message" role="status"></p>
+    <details><summary>Plan, action and checks</summary><pre id="ai-trace"></pre></details>
+  </section>
+
   <main>
     <section aria-labelledby="measurements-title">
       <h2 id="measurements-title">Bottle measurements</h2>

@@ -1,0 +1,169 @@
+[
+  {
+    "input": "Create a cylinder template top 8 bottom 8 height 4 seam 0.25 bleed 0.125 inches.",
+    "output": {
+      "workflowVersion": "label-workflow-1",
+      "status": "completed",
+      "classification": {
+        "modelVersion": "intent-nb-1",
+        "intent": "create_template",
+        "confidence": 0.999998,
+        "vocabularyCoverage": 1
+      },
+      "plan": [
+        "Extract explicitly labeled measurements in inches",
+        "Validate every measurement",
+        "Calculate the label template",
+        "Check geometry and safe SVG",
+        "Request human review before export"
+      ],
+      "action": {
+        "tool": "calculate_template",
+        "performed": true
+      },
+      "checks": [
+        {
+          "name": "model_confidence",
+          "passed": true
+        },
+        {
+          "name": "valid_measurements",
+          "passed": true
+        },
+        {
+          "name": "finite_bounds",
+          "passed": true
+        },
+        {
+          "name": "geometry_consistency",
+          "passed": true
+        },
+        {
+          "name": "safe_svg",
+          "passed": true
+        },
+        {
+          "name": "human_review_required",
+          "passed": true
+        }
+      ],
+      "message": "Template prepared. Inspect the proposed values, apply them to the form, and review the preview before downloading. Check physical fit with a paper proof.",
+      "result": {
+        "measurements": {
+          "top": 8,
+          "bottom": 8,
+          "height": 4,
+          "seam": 0.25,
+          "bleed": 0.125
+        },
+        "kind": "cylinder",
+        "cutWidth": 8.25,
+        "cutHeight": 4,
+        "svgCanvasWidth": 8.54,
+        "svgCanvasHeight": 4.29,
+        "reviewRequired": true
+      }
+    }
+  },
+  {
+    "input": "Build a tapered label top 3 bottom 7 height 5 seam 0.5 bleed 0.125 inches.",
+    "output": {
+      "workflowVersion": "label-workflow-1",
+      "status": "completed",
+      "classification": {
+        "modelVersion": "intent-nb-1",
+        "intent": "create_template",
+        "confidence": 0.999987,
+        "vocabularyCoverage": 1
+      },
+      "plan": [
+        "Extract explicitly labeled measurements in inches",
+        "Validate every measurement",
+        "Calculate the label template",
+        "Check geometry and safe SVG",
+        "Request human review before export"
+      ],
+      "action": {
+        "tool": "calculate_template",
+        "performed": true
+      },
+      "checks": [
+        {
+          "name": "model_confidence",
+          "passed": true
+        },
+        {
+          "name": "valid_measurements",
+          "passed": true
+        },
+        {
+          "name": "finite_bounds",
+          "passed": true
+        },
+        {
+          "name": "geometry_consistency",
+          "passed": true
+        },
+        {
+          "name": "safe_svg",
+          "passed": true
+        },
+        {
+          "name": "human_review_required",
+          "passed": true
+        }
+      ],
+      "message": "Template prepared. Inspect the proposed values, apply them to the form, and review the preview before downloading. Check physical fit with a paper proof.",
+      "result": {
+        "measurements": {
+          "top": 3,
+          "bottom": 7,
+          "height": 5,
+          "seam": 0.5,
+          "bleed": 0.125
+        },
+        "kind": "taper",
+        "cutWidth": 7.278904,
+        "cutHeight": 5.527312,
+        "svgCanvasWidth": 7.568904,
+        "svgCanvasHeight": 5.817312,
+        "reviewRequired": true
+      }
+    }
+  },
+  {
+    "input": "Create a label top 8 bottom 10 height -1 inches.",
+    "output": {
+      "workflowVersion": "label-workflow-1",
+      "status": "needs_input",
+      "classification": {
+        "modelVersion": "intent-nb-1",
+        "intent": "create_template",
+        "confidence": 0.999974,
+        "vocabularyCoverage": 1
+      },
+      "plan": [
+        "Extract explicitly labeled measurements in inches",
+        "Validate every measurement",
+        "Calculate the label template",
+        "Check geometry and safe SVG",
+        "Request human review before export"
+      ],
+      "action": {
+        "tool": null,
+        "performed": false
+      },
+      "checks": [
+        {
+          "name": "model_confidence",
+          "passed": true
+        },
+        {
+          "name": "valid_measurements",
+          "passed": false
+        }
+      ],
+      "message": "Section height must be a number greater than zero."
+    }
+  }
+]
