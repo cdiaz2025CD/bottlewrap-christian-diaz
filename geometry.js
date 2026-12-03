@@ -1,4 +1,4 @@
-export const MODEL_VERSION = "single-section-1";
+export const MODEL_VERSION = "single-section-2";
 
 export function validateMeasurements(raw) {
   const values = {};
@@ -29,6 +29,15 @@ export function validateMeasurements(raw) {
     errors.seam = "Seam overlap must be zero or greater.";
   } else {
     values.seam = seam;
+  }
+
+  const bleedText = String(raw.bleed ?? "0").trim();
+  const bleed = Number(bleedText);
+
+  if (bleedText === "" || !Number.isFinite(bleed) || bleed < 0) {
+    errors.bleed = "Bleed must be zero or greater.";
+  } else {
+    values.bleed = bleed;
   }
 
   return { values, errors };
@@ -182,11 +191,26 @@ if (top === bottom) {
 
 export function generateSvg(template) {
   const { width, height, path } = template;
+  const bleed = template.measurements.bleed;
 
-  // Leave room around the cut stroke so it is visible when exported.
-  const margin = 0.02;
+  // A round stroke has radius bleed around the complete cut boundary.
+  // The white cut fill covers the inward half, leaving the outside guide.
+  // A separate canvas margin prevents either guide from being clipped.
+  const margin = bleed + 0.02;
   const canvasWidth = width + 2 * margin;
   const canvasHeight = height + 2 * margin;
+
+  if (![canvasWidth, canvasHeight, 2 * bleed].every(Number.isFinite)) {
+    throw new Error("The bleed exceeds the supported export range.");
+  }
+
+  const bleedGuide = bleed > 0
+    ? `<g id="bleed" aria-label="Outside bleed guide">
+        <path d="${path}" fill="none" stroke="#c33131"
+          stroke-width="${2 * bleed}" stroke-linejoin="round"
+          stroke-linecap="round"/>
+      </g>`
+    : "";
 
   return `<svg
     xmlns="http://www.w3.org/2000/svg"
@@ -198,13 +222,13 @@ export function generateSvg(template) {
     <desc>
       Print at 100 percent scale and check physical fit with a paper proof.
     </desc>
-    <path
-      transform="translate(${margin} ${margin})"
-      d="${path}"
-      fill="none"
-      stroke="black"
-      stroke-width="0.01"
-    />
+    <g transform="translate(${margin} ${margin})">
+      ${bleedGuide}
+      <g id="cut" aria-label="Cut boundary">
+        <path d="${path}" fill="white" stroke="black"
+          stroke-width="0.01" stroke-linejoin="round"/>
+      </g>
+    </g>
   </svg>`;
 }
 
@@ -221,7 +245,12 @@ export function createSummary(template, review) {
       height: template.height,
     },
     aiUsed: false,
-    allowances: "Seam overlap is included along one joining edge. Bleed is pending.",
+    allowances: {
+      seam: template.measurements.seam,
+      bleed: template.measurements.bleed,
+      bleedGuide: "Red outside band with round joins around the full cut shape, including the seam tab.",
+      canvasMargin: 0.02,
+    },
     notice: "Print at 100 percent scale and check fit with a paper proof.",
   };
 }

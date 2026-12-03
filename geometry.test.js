@@ -5,6 +5,7 @@ import {
   validateMeasurements,
   calculateTemplate,
   generateSvg,
+  createSummary,
 } from "./geometry.js";
 
 test("invalid measurements produce field errors", () => {
@@ -129,4 +130,50 @@ test("tapered seam tab expands the template bounds correctly", () => {
       extended.height - original.height - expectedIncrease
     ) < tolerance
   );
+});
+
+test("bleed defaults to zero for earlier callers", () => {
+  const template = calculateTemplate({ top: 8, bottom: 8, height: 4 });
+  assert.equal(template.measurements.bleed, 0);
+  assert.doesNotMatch(generateSvg(template), /id="bleed"/);
+});
+
+test("invalid bleed values produce field errors", () => {
+  for (const bleed of ["", "-0.1", "abc", "Infinity"]) {
+    const result = validateMeasurements({ top: 8, bottom: 10, height: 4, bleed });
+    assert.ok(result.errors.bleed);
+  }
+});
+
+test("bleed expands the SVG canvas without enlarging the cylinder cut", () => {
+  const template = calculateTemplate({ top: 8, bottom: 8, height: 4, seam: 0.25, bleed: 0.125 });
+  assert.equal(template.width, 8.25);
+  assert.equal(template.height, 4);
+  const svg = generateSvg(template);
+  assert.match(svg, /width="8.54in"/);
+  assert.match(svg, /height="4.29in"/);
+  assert.match(svg, /id="bleed"/);
+  assert.match(svg, /id="cut"/);
+  assert.match(svg, /stroke-width="0.25"/);
+  assert.match(svg, /stroke-linejoin="round"/);
+  assert.ok(svg.indexOf('id="bleed"') < svg.indexOf('id="cut"'));
+});
+
+test("taper bleed follows the seam-inclusive path", () => {
+  const template = calculateTemplate({ top: 8, bottom: 10, height: 4, seam: 0.5, bleed: 0.125 });
+  const svg = generateSvg(template);
+  const pathMatches = [...svg.matchAll(/<path d="([^"]+)"/g)];
+  assert.equal(pathMatches.length, 2);
+  assert.equal(pathMatches[0][1], template.path);
+  assert.equal(pathMatches[1][1], template.path);
+  assert.match(svg, /fill="white"/);
+});
+
+test("the measurement record retains both allowances", () => {
+  const template = calculateTemplate({ top: 8, bottom: 10, height: 4, seam: 0.5, bleed: 0.125 });
+  const summary = createSummary(template, { version: 2, reviewedAt: "2026-12-03T17:00:00Z" });
+  assert.equal(summary.measurements.bleed, 0.125);
+  assert.equal(summary.allowances.bleed, 0.125);
+  assert.equal(summary.allowances.seam, 0.5);
+  assert.equal(summary.modelVersion, "single-section-2");
 });

@@ -1,0 +1,7 @@
+Executed with headless Chromium and Playwright against the local Node server.
+PASS: red bleed guide and black cut boundary appear.
+PASS: seam-inclusive SVG downloads.
+PASS: editing bleed clears review and disables download.
+PASS: negative bleed hides preview and shows the field error.
+PASS: valid bleed restores a draft.
+Browser JavaScript errors: 0

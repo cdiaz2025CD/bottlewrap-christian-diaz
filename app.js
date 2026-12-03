@@ -36,35 +36,17 @@ function updateButtons() {
 }
 
 function showPreview(template) {
-  const svgNamespace = "http://www.w3.org/2000/svg";
-
-  const svg = document.createElementNS(svgNamespace, "svg");
-
-  svg.setAttribute(
-    "viewBox",
-    `-0.08 -0.08 ${template.width + 0.16} ${
-      template.height + 0.16
-    }`
+  // Render the same numeric-only SVG used for the downloaded file.
+  const document = new DOMParser().parseFromString(
+    generateSvg(template),
+    "image/svg+xml"
   );
-
+  const svg = document.documentElement;
+  for (const group of svg.querySelectorAll("g[id]")) {
+    group.id = `preview-${group.id}`;
+  }
   svg.setAttribute("role", "img");
-
-  svg.setAttribute(
-    "aria-label",
-    template.kind === "cylinder"
-      ? "Rectangular label outline"
-      : "Curved tapered label outline"
-  );
-
-  const path = document.createElementNS(svgNamespace, "path");
-
-  path.setAttribute("d", template.path);
-  path.setAttribute("fill", "none");
-  path.setAttribute("stroke", "currentColor");
-  path.setAttribute("stroke-width", "2");
-  path.setAttribute("vector-effect", "non-scaling-stroke");
-
-  svg.append(path);
+  svg.setAttribute("aria-label", "Label cut boundary and red bleed guide");
   preview.append(svg);
 
   const shape =
@@ -73,7 +55,8 @@ function showPreview(template) {
   dimensions.textContent =
     `${shape} section · Outline bounds ` +
     `${template.width.toFixed(3)} × ` +
-    `${template.height.toFixed(3)} inches`;
+    `${template.height.toFixed(3)} inches · ` +
+    `Bleed: ${template.measurements.bleed} inches`;
 }
 
 function updateCandidate() {
@@ -91,7 +74,7 @@ function updateCandidate() {
   const raw = Object.fromEntries(new FormData(form));
   const { values, errors } = validateMeasurements(raw);
 
-  for (const name of ["top", "bottom", "height", "seam"]) {
+  for (const name of ["top", "bottom", "height", "seam", "bleed"]) {
     const input = form.elements.namedItem(name);
     const errorElement = document.querySelector(`#${name}-error`);
 

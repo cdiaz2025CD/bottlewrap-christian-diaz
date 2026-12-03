@@ -81,12 +81,27 @@
   Extra material along one joining edge, measured in inches.
 </small>
 <p id="seam-error" class="error"></p>
-</form>
+
+        <label for="bleed">Bleed</label>
+        <input
+          id="bleed"
+          name="bleed"
+          type="number"
+          min="0"
+          step="any"
+          value="0"
+          aria-describedby="bleed-help bleed-error"
+        >
+        <small id="bleed-help">
+          Artwork allowance outside the cut boundary, in inches.
+        </small>
+        <p id="bleed-error" class="error"></p>
+      </form>
 
       <p>
-        <p> This version includes seam overlap along one joining edge.
-            Bleed will be added later.
-</p>
+        Black marks the cut boundary. The red band marks bleed outside
+        the cut shape, including the seam tab. Extend your artwork to
+        the outer edge of that band in your design software.
       </p>
     </section>
 

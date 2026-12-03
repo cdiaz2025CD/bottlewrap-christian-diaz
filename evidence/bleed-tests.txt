@@ -1,0 +1,20 @@
+✔ invalid measurements produce field errors (1.582688ms)
+✔ equal circumferences produce an 8 by 4 rectangle (0.403726ms)
+✔ taper calculations match an independent 3-4-5 triangle (0.378961ms)
+✔ SVG export includes physical dimensions in inches (0.26794ms)
+✔ seam overlap extends a cylinder's width (0.223218ms)
+✔ negative seam overlap produces a field error (0.176087ms)
+✔ tapered seam tab expands the template bounds correctly (0.379055ms)
+✔ bleed defaults to zero for earlier callers (0.330447ms)
+✔ invalid bleed values produce field errors (0.515234ms)
+✔ bleed expands the SVG canvas without enlarging the cylinder cut (0.678253ms)
+✔ taper bleed follows the seam-inclusive path (0.381296ms)
+✔ the measurement record retains both allowances (0.347315ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 162.533504
